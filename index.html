@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidy Space Co. | More Than Cleaning. Creating Opportunities.</title>
+<meta name="description" content="Tidy Space Co. connects busy households in Toronto and surrounding areas with reliable, hardworking cleaners and creates flexible earning opportunities.">
+<style>
+  :root {
+    --teal: #2a9d8f;
+    --teal-dark: #1f776c;
+    --ink: #1f2d2b;
+    --muted: #5a6b68;
+    --bg: #ffffff;
+    --soft: #f4faf9;
+    --accent: #f4a261;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); line-height: 1.65; background: var(--bg); }
+  a { color: inherit; }
+  .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 72px 0; }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 16px; }
+  h2 { font-size: 2rem; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 700; color: var(--teal); margin-bottom: 8px; }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; background: var(--teal); color: #fff; text-decoration: none; font-weight: 600; border: 2px solid var(--teal); cursor: pointer; font-size: 1rem; transition: background .2s; }
+  .btn:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+  .btn.outline { background: transparent; color: var(--teal); }
+  .btn.outline:hover { background: var(--teal); color: #fff; }
+
+  header { position: sticky; top: 0; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid #e5eeec; z-index: 20; }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1040px; margin: 0 auto; }
+  .logo { font-weight: 800; font-size: 1.25rem; color: var(--teal-dark); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; align-items: center; }
+  nav a { text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--teal); }
+  .menu-toggle { display: none; background: none; border: 0; font-size: 1.6rem; cursor: pointer; }
+
+  /* Slider */
+  .slider { position: relative; overflow: hidden; height: min(80vh, 600px); min-height: 460px; background: var(--teal-dark); }
+  .slides { display: flex; height: 100%; transition: transform .6s ease; }
+  .slide {
+    min-width: 100%; height: 100%; display: flex; align-items: center; color: #fff;
+    background-color: var(--teal-dark);
+    background-image:
+      linear-gradient(rgba(20,33,31,.55), rgba(20,33,31,.55)),
+      var(--img),
+      linear-gradient(135deg, var(--teal-dark), var(--teal));
+    background-size: cover;
+    background-position: center;
+  }
+  .slide .container { width: 100%; padding-left: 64px; padding-right: 64px; }
+  .slide .big-icon { font-size: 3rem; margin-bottom: 8px; }
+  .slide .eyebrow { color: var(--accent); }
+  .slide h1, .slide h2 { font-size: clamp(2rem, 5vw, 3.3rem); max-width: 14em; color: #fff; }
+  .slide p { font-size: 1.15rem; max-width: 34em; margin: 0 0 24px; color: #f1f7f6; }
+  .slide .btn { background: #fff; color: var(--teal-dark); border-color: #fff; }
+  .slide .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .slide .btn.outline { background: transparent; color: #fff; border-color: #fff; margin-left: 8px; }
+  .slide .btn.outline:hover { background: #fff; color: var(--teal-dark); }
+  .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.85); color: var(--teal-dark); font-size: 1.4rem; cursor: pointer; z-index: 5; }
+  .arrow:hover { background: #fff; }
+  .arrow.prev { left: 12px; }
+  .arrow.next { right: 12px; }
+  .dots { position: absolute; bottom: 18px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; z-index: 5; }
+  .dots button { width: 12px; height: 12px; border-radius: 50%; border: 0; background: rgba(255,255,255,.5); cursor: pointer; padding: 0; }
+  .dots button.active { background: #fff; transform: scale(1.25); }
+
+  .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .card { background: #fff; border: 1px solid #e5eeec; border-radius: 16px; padding: 26px; box-shadow: 0 2px 8px rgba(0,0,0,.03); }
+  .card .icon { font-size: 2rem; margin-bottom: 10px; }
+  .card h3 { font-size: 1.15rem; }
+  .card p { margin: 0; color: var(--muted); }
+  .soft { background: var(--soft); }
+  .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 12px; }
+
+  .about-inner { max-width: 720px; margin: 0 auto; }
+  .about p { font-size: 1.05rem; margin: 0 0 16px; }
+  .about .highlight { font-style: italic; font-size: 1.2rem; color: var(--teal-dark); }
+  .about .closing { margin-top: 28px; padding-left: 16px; border-left: 4px solid var(--teal); }
+
+  .join { background: var(--teal-dark); color: #fff; text-align: center; }
+  .join p { max-width: 36em; margin: 0 auto 24px; opacity: .92; }
+  .join .btn { background: #fff; color: var(--teal-dark); border-color: #fff; }
+  .join .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  form { display: grid; gap: 14px; max-width: 560px; }
+  label { font-weight: 600; font-size: .95rem; }
+  input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid #cfdcd9; border-radius: 10px; font: inherit; margin-top: 4px; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+  .form-status { display: none; padding: 14px 16px; border-radius: 10px; font-weight: 600; }
+  .form-status.ok { display: block; background: #e6f6f3; color: var(--teal-dark); }
+  .form-status.err { display: block; background: #fdecea; color: #a12b22; }
+  .contact-info { margin-top: 24px; color: var(--muted); }
+  .social a { color: var(--teal-dark); display: inline-block; margin-right: 14px; transition: transform .2s, color .2s; }
+  .social a:hover { color: var(--accent); transform: translateY(-2px); }
+  .footer-social a { color: #fff; margin: 0 7px; }
+
+  footer { background: #14211f; color: #c9d6d3; padding: 32px 0; text-align: center; font-size: .9rem; }
+
+  @media (max-width: 720px) {
+    section { padding: 52px 0; }
+    .menu-toggle { display: block; }
+    nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; padding: 18px 20px; gap: 14px; border-bottom: 1px solid #e5eeec; align-items: flex-start; }
+    nav ul.open { display: flex; }
+    .slide .container { padding-left: 24px; padding-right: 24px; }
+    .arrow { display: none; }
+    .slide .btn.outline { margin-left: 0; margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#home" class="logo">Tidy Space <span>Co.</span></a>
+    <button class="menu-toggle" aria-label="Toggle menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#join">Work With Us</a></li>
+        <li><a href="#contact" class="btn" style="padding:9px 20px;color:#fff">Book a Clean</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="slider" id="home" aria-roledescription="carousel">
+    <div class="slides" id="slides">
+
+      <div class="slide" style="--img: url('photo1.jpg')">
+        <div class="container">
+          <p class="eyebrow">Residential cleaning in Toronto and surrounding areas</p>
+          <h1>A cleaner home. A better opportunity.</h1>
+          <p>Tidy Space Co. connects busy households with reliable, hardworking cleaners, while creating flexible earning opportunities.</p>
+          <a href="#contact" class="btn">Book a Clean</a>
+          <a href="#join" class="btn outline">Become a Cleaner</a>
+        </div>
+      </div>
+
+      <div class="slide" style="--img: url('photo2.jpg')">
+        <div class="container">
+          <div class="big-icon">🏠</div>
+          <p class="eyebrow">Our services</p>
+          <h2>Regular Cleaning</h2>
+          <p>Keep your home fresh week after week, or on the schedule that suits you.</p>
+          <a href="#contact" class="btn">Book a Clean</a>
+        </div>
+      </div>
+
+      <div class="slide" style="--img: url('photo3.jpg')">
+        <div class="container">
+          <div class="big-icon">✨</div>
+          <p class="eyebrow">Our services</p>
+          <h2>Deep Cleaning</h2>
+          <p>A thorough top-to-bottom clean for the spots that don't get attention day to day.</p>
+          <a href="#contact" class="btn">Book a Clean</a>
+        </div>
+      </div>
+
+      <div class="slide" style="--img: url('photo4.jpg')">
+        <div class="container">
+          <div class="big-icon">📦</div>
+          <p class="eyebrow">Our services</p>
+          <h2>Move-In / Move-Out</h2>
+          <p>Start fresh in a new place or leave your old one spotless.</p>
+          <a href="#contact" class="btn">Book a Clean</a>
+        </div>
+      </div>
+
+      <div class="slide" style="--img: url('photo5.jpg')">
+        <div class="container">
+          <div class="big-icon">🧺</div>
+          <p class="eyebrow">Our services</p>
+          <h2>Custom Requests</h2>
+          <p>Need something specific? Tell us and we'll do our best to match you with the right cleaner.</p>
+          <a href="#contact" class="btn">Book a Clean</a>
+        </div>
+      </div>
+
+    </div>
+    <button class="arrow prev" id="prev" aria-label="Previous slide">‹</button>
+    <button class="arrow next" id="next" aria-label="Next slide">›</button>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <section id="services">
+    <div class="container">
+      <p class="eyebrow">What we do</p>
+      <h2>Cleaning services for your home</h2>
+      <div class="grid">
+        <div class="card"><div class="icon">🏠</div><h3>Regular Cleaning</h3><p>Keep your home fresh week after week, or on the schedule that suits you.</p></div>
+        <div class="card"><div class="icon">✨</div><h3>Deep Cleaning</h3><p>A thorough top-to-bottom clean for the spots that don't get attention day to day.</p></div>
+        <div class="card"><div class="icon">📦</div><h3>Move-In / Move-Out</h3><p>Start fresh in a new place or leave your old one spotless.</p></div>
+        <div class="card"><div class="icon">🧺</div><h3>Custom Requests</h3><p>Need something specific? Tell us and we'll do our best to match you with the right cleaner.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="how">
+    <div class="container">
+      <p class="eyebrow">Simple process</p>
+      <h2>How it works</h2>
+      <div class="grid">
+        <div class="card"><div class="step-num">1</div><h3>Tell us what you need</h3><p>Send a request with your home details and preferred time.</p></div>
+        <div class="card"><div class="step-num">2</div><h3>We match you</h3><p>We connect you with a reliable cleaner from our community.</p></div>
+        <div class="card"><div class="step-num">3</div><h3>Enjoy your time back</h3><p>Come home to a clean space and more time for family.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-inner">
+      <p class="eyebrow">About us</p>
+      <h2>More Than Cleaning. Creating Opportunities.</h2>
+      <p>Tidy Space Co. was built from a personal experience and a simple belief: everyone deserves a clean, comfortable home, and everyone deserves an opportunity to earn through honest work.</p>
+      <p>Growing up in a Filipino family, I experienced firsthand the hard work that goes into residential cleaning. My mother worked cleaning homes, and I would sometimes accompany her, helping out and learning the value of hard work, dedication and earning an honest living.</p>
+      <p class="highlight">Those experiences stayed with me.</p>
+      <p>As life became busier, I realized that many people and families simply don't have enough time to keep up with household cleaning. At the same time, there are hardworking individuals, including parents and people looking for part-time opportunities, who are willing to work but need a way to connect with customers.</p>
+      <p>That's where Tidy Space Co. comes in.</p>
+      <p>Our mission is to connect busy households with reliable, hardworking cleaners while creating flexible earning opportunities for people who want to work part-time.</p>
+      <p>We believe a clean home can bring peace of mind, more time with family and a better everyday living experience. Just as importantly, we believe that behind every service is a person working hard to make a living.</p>
+      <p class="closing"><strong>Tidy Space Co. is more than a cleaning service. It's about creating opportunities, building connections and making life a little easier for everyone.</strong></p>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="container">
+      <h2>Looking for flexible work?</h2>
+      <p>We're building a community of hardworking cleaners, including parents and part-time workers. Tell us about yourself and we'll be in touch.</p>
+      <a href="mailto:tidyspaceco@yahoo.com?subject=Cleaner%20Application" class="btn">Apply to Join</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Book a clean</h2>
+      <form id="booking-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="1ccb1233-ecde-4e07-9e72-49c9ed0c55be">
+        <input type="hidden" name="subject" value="New cleaning request - Tidy Space Co.">
+        <input type="hidden" name="from_name" value="Tidy Space Co. Website">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <div><label for="name">Name</label><input id="name" name="name" required></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+        <div><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel"></div>
+        <div>
+          <label for="service">Service</label>
+          <select id="service" name="service">
+            <option>Regular Cleaning</option>
+            <option>Deep Cleaning</option>
+            <option>Move-In / Move-Out</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div><label for="message">Details</label><textarea id="message" name="message" rows="4" placeholder="Home size, preferred date, anything we should know"></textarea></div>
+        <button class="btn" type="submit" id="submit-btn">Send Request</button>
+        <div id="form-status" class="form-status" role="status"></div>
+      </form>
+      <div class="contact-info">
+        <p>Email: <a href="mailto:tidyspaceco@yahoo.com">tidyspaceco@yahoo.com</a><br>Service area: Toronto and surrounding areas</p>
+        <p class="social">
+          <a href="https://www.instagram.com/tidyspacetoronto/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61597610140047" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-1 .4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.6H7.3v3.3h2.9V22h3.3z"/></svg>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="social footer-social">
+      <a href="https://www.instagram.com/tidyspacetoronto/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61597610140047" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-1 .4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.6H7.3v3.3h2.9V22h3.3z"/></svg>
+      </a>
+    </p>
+    <p>© <span id="year"></span> Tidy Space Co. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('#menu a').forEach(function (a) {
+    a.addEventListener('click', function () { document.getElementById('menu').classList.remove('open'); });
+  });
+
+  // Slider
+  (function () {
+    var slides = document.getElementById('slides');
+    var count = slides.children.length;
+    var dotsBox = document.getElementById('dots');
+    var slider = document.getElementById('home');
+    var index = 0, timer = null, startX = 0;
+
+    for (var i = 0; i < count; i++) {
+      (function (n) {
+        var b = document.createElement('button');
+        b.setAttribute('aria-label', 'Go to slide ' + (n + 1));
+        b.addEventListener('click', function () { go(n); restart(); });
+        dotsBox.appendChild(b);
+      })(i);
+    }
+
+    function go(n) {
+      index = (n + count) % count;
+      slides.style.transform = 'translateX(-' + (index * 100) + '%)';
+      Array.prototype.forEach.call(dotsBox.children, function (d, k) {
+        d.className = k === index ? 'active' : '';
+      });
+    }
+    function start() { timer = setInterval(function () { go(index + 1); }, 5000); }
+    function stop() { clearInterval(timer); }
+    function restart() { stop(); start(); }
+
+    document.getElementById('prev').addEventListener('click', function () { go(index - 1); restart(); });
+    document.getElementById('next').addEventListener('click', function () { go(index + 1); restart(); });
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', start);
+    slider.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; stop(); }, { passive: true });
+    slider.addEventListener('touchend', function (e) {
+      var diff = e.changedTouches[0].clientX - startX;
+      if (Math.abs(diff) > 50) { go(diff < 0 ? index + 1 : index - 1); }
+      start();
+    });
+
+    go(0);
+    start();
+  })();
+
+  // Form
+  var form = document.getElementById('booking-form');
+  var statusBox = document.getElementById('form-status');
+  var submitBtn = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    statusBox.className = 'form-status';
+
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    })
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (data.success) {
+        statusBox.textContent = 'Thank you! Your request was sent. We will be in touch soon.';
+        statusBox.className = 'form-status ok';
+        form.reset();
+      } else {
+        throw new Error('failed');
+      }
+    })
+    .catch(function () {
+      statusBox.textContent = 'Sorry, something went wrong. Please email us at tidyspaceco@yahoo.com.';
+      statusBox.className = 'form-status err';
+    })
+    .then(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Request';
+    });
+  });
+</script>
+</body>
+</html>
